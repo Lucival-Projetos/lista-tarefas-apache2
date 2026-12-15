@@ -1,0 +1,6 @@
+// Acrescentar ao final de /etc/bind/named.conf.local
+zone "lab.internal" {
+    type master;
+    file "/etc/bind/zones/db.lab.internal";
+    allow-update { none; };
+};

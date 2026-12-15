@@ -1,0 +1,16 @@
+; /etc/bind/zones/db.lab.internal
+; Troque 192.168.56.10 pelo IP da VM Debian 13 e lab.internal pelo seu domínio.
+; A cada alteração, incremente o serial (AAAAMMDDnn).
+$TTL    604800
+@       IN      SOA     ns1.lab.internal. admin.lab.internal. (
+                        2026121501      ; Serial
+                        604800          ; Refresh
+                        86400           ; Retry
+                        2419200         ; Expire
+                        604800 )        ; Negative Cache TTL
+;
+@       IN      NS      ns1.lab.internal.
+ns1     IN      A       192.168.56.10
+tarefas IN      A       192.168.56.10
+; O MySQL não é publicado no DNS: só atende em localhost (socket UNIX).
+; Se um dia o banco ficar em outra VM, crie:  db  IN  A  <IP_DO_BANCO>

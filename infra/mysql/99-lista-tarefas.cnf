@@ -1,0 +1,7 @@
+# Copiar para /etc/mysql/mysql.conf.d/99-lista-tarefas.cnf e reiniciar o serviço.
+# O MySQL atende apenas localmente: o acesso externo é só HTTP via Apache.
+[mysqld]
+bind-address            = 127.0.0.1
+mysqlx-bind-address     = 127.0.0.1
+character-set-server    = utf8mb4
+collation-server        = utf8mb4_unicode_ci
